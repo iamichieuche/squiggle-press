@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Squiggle Press — Made for the Joy of Doing</title>
+
+  <!--
+    FONT LOADING — Design Engineering Lesson #1
+    ============================================
+    We load fonts from Google Fonts using <link> tags.
+    "preconnect" hints tell the browser to start the connection
+    early, so fonts load faster.
+
+    We're loading:
+    - Sulphur Point (400 + 700) — the main body/heading font
+    - Fredoka (600) — a stand-in for "Super Chips", the display font
+      used in the Figma design. In production, you'd get the real
+      font file from your design team and load it via @font-face.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Sulphur+Point:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!--
+    SEMANTIC HTML — Design Engineering Lesson #2
+    =============================================
+    Use meaningful HTML elements (<header>, <main>, <section>, <footer>)
+    instead of just <div> everywhere. This helps:
+    - Screen readers navigate the page
+    - Search engines understand the content
+    - Other developers read your code
+  -->
+
+  <!-- SECTION 1: Hero — white background -->
+  <header class="hero">
+
+    <!--
+      LOGO AS INLINE SVG — Design Engineering Lesson #3
+      ==================================================
+      The logo uses decorative vector elements + a custom font.
+      We embed it as inline SVG so it can access the page's fonts.
+      If this were loaded via <img src="logo.svg">, external fonts
+      would be blocked by the browser for security reasons.
+    -->
+    <div class="logo" role="img" aria-label="Squiggle Press">
+      <svg viewBox="0 0 208 127" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+        <!-- Background highlight rectangle (tilted slightly) -->
+        <rect x="55" y="57" width="30.5" height="11.7" fill="#fff1f1" transform="rotate(3.69, 70, 63)"/>
+
+        <!-- The main squiggle decoration — hand-drawn style strokes -->
+        <g transform="translate(10.19, 7.93)">
+          <path d="M0.927 2.269C6.247 -0.033 12.192 0.593 16.081 4.387M5.561 55.96C9.534 56.46 13.451 55.377 16.281 52.617M106.208 58.054C110.657 59.352 115.476 58.795 119.549 57.305M137.533 57.988C141.982 59.286 146.801 58.73 150.874 57.239M21.687 33.031C23.297 36.698 26.054 40.057 29.875 41.068M123.539 9.676C124.908 9.466 125.763 8.034 125.763 6.525C125.763 5.017 125.079 3.795 123.71 3.374M154.215 9.676C155.584 9.466 156.439 8.034 156.439 6.525C156.439 5.017 155.755 3.795 154.386 3.374M166.453 42.67C166.453 42.675 166.452 43.6 166.449 45.152C166.446 46.091 166.472 46.498 166.579 46.706C166.655 46.855 166.733 46.987 166.819 47.093C166.952 47.257 167.168 47.31 167.378 47.325C167.94 47.365 168.263 47.378 168.705 47.384C169.033 47.384 169.489 47.377 169.959 47.37M71.176 29.695C71.176 32.561 69.517 34.885 67.469 34.885C65.422 34.885 63.762 32.561 63.762 29.695" stroke="#AD2E2E" stroke-width="1.85" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Dot above the 'i' -->
+        <ellipse cx="97.5" cy="13.5" rx="5.19" ry="5.75" fill="#AD2E2E"/>
+
+        <!-- Small decorative dot -->
+        <rect x="192" y="21.5" width="5.4" height="4.5" fill="#fff1f1"/>
+
+        <!-- Eye-like arcs on the 'g' letters -->
+        <g transform="translate(128.5, 73) rotate(43.95)">
+          <path d="M10.846 0.881C6.454 0.881 2.66 3.875 0.881 8.21" stroke="#AD2E2E" stroke-width="1.76" stroke-linecap="round" fill="none"/>
+        </g>
+        <g transform="translate(153.2, 72.8) rotate(43.95)">
+          <path d="M10.846 0.881C6.454 0.881 2.66 3.875 0.881 8.21" stroke="#AD2E2E" stroke-width="1.76" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!--
+          Logo text — uses our display font.
+          "Super Chips" is the Figma font; Fredoka is our web fallback.
+          To use the real font: add the .woff2 file and an @font-face rule.
+        -->
+        <text x="104" y="44" text-anchor="middle" class="logo-text">Squiggle</text>
+        <text x="108" y="100" text-anchor="middle" class="logo-text logo-text-press">Press</text>
+      </svg>
+    </div>
+
+    <h1 class="headline">
+      made for the joy of
+      <span class="headline-highlight">doing</span>
+    </h1>
+  </header>
+
+  <!-- SECTION 2: Products — pink background -->
+  <main class="products">
+    <p class="subtitle">
+      Small, thoughtful publications<br>
+      for play, curiosity, and creativity.
+    </p>
+
+    <!--
+      FLEX LAYOUT — Design Engineering Lesson #4
+      ============================================
+      These cards use flexbox with a gap. In Figma, the
+      "Auto Layout" panel maps directly to CSS flexbox:
+      - Direction → flex-direction
+      - Gap → gap
+      - Padding → padding
+      - Alignment → align-items / justify-content
+    -->
+    <div class="product-images">
+      <div class="product-card">
+        <img src="assets/word-search.png" alt="Word Search activity book" width="89" height="126">
+      </div>
+      <div class="product-card">
+        <img src="assets/sudoku.png" alt="Sudoku puzzle book" width="89" height="126">
+      </div>
+    </div>
+
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-outline">Get a Copy</a>
+      <a href="#" class="btn btn-filled">Visit Squiggle Club</a>
+    </div>
+  </main>
+
+  <!-- SECTION 3: Footer -->
+  <footer class="site-footer">
+    <p>
+      &copy; 2026 The Squiggle Studios.<br>
+      Squiggle Press is a publishing imprint of The Squiggle Studios.
+    </p>
+  </footer>
+
+</body>
+</html>

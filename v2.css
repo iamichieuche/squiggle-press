@@ -1,0 +1,510 @@
+/*
+  SQUIGGLE PRESS — v2 Redesign
+  =============================
+  Informed by real user feedback. Key shifts:
+  - Books are the hero, not the headline
+  - Single clear CTA
+  - No scrolling — everything above the fold
+  - Entire page feels like one cohesive composition
+*/
+
+/* Easing curves */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==============================================
+   FULL-PAGE LAYOUT — No Scroll
+   ==============================================
+   Design Engineering Lesson #19: Viewport Units
+   ===============================================
+   100vh = the full height of the browser window.
+   By making the body exactly 100vh with no overflow,
+   we guarantee no scrolling. Every element must fit.
+
+   We use a CSS grid with three rows:
+   - header (auto — takes what it needs)
+   - main (1fr — fills remaining space)
+   - footer (auto — takes what it needs)
+   ============================================== */
+
+body {
+  height: 100dvh;  /* dynamic viewport — accounts for mobile browser chrome */
+  height: 100vh;   /* fallback for older browsers */
+  overflow-x: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+@supports (height: 100dvh) {
+  body { height: 100dvh; }
+}
+
+/* ==============================================
+   HEADER — Compact, supportive, not dominant
+   ============================================== */
+
+.hero.v2 {
+  padding: 28px 20px 48px;
+  gap: 8px;
+  border-bottom: 1px solid rgba(149, 25, 12, 0.15);
+  background: linear-gradient(
+    to bottom,
+    var(--color-white) 85%,
+    var(--color-bg-pink)
+  );
+}
+
+.hero.v2 .logo {
+  width: 140px;
+  margin-bottom: 48px;
+}
+
+/*
+  Design Engineering Lesson #20: Hierarchy through Scale
+  =======================================================
+  v1 headline was 96px — it SCREAMED at you.
+  v2 headline is 36px — it whispers the brand message
+  while the books do the talking.
+
+  This is the hardest lesson in design engineering:
+  making something smaller often makes the page better.
+*/
+
+.hero.v2 .headline {
+  font-size: clamp(28px, 4.5vw, 56px);
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+
+/* Subtitle lives in .products now — styled via base styles.css */
+
+/* ==============================================
+   PRODUCTS — The main event
+   ==============================================
+   Design Engineering Lesson #21: Let the product speak
+   =====================================================
+   The books ARE the page now. They're bigger, clickable,
+   and sitting in the most prominent position. The entire
+   middle section is dedicated to them.
+   ===================================================== */
+
+.products.v2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  gap: 14px;
+  border-bottom: none;
+  background: var(--color-bg-pink);
+}
+
+.products.v2 .product-images {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+/*
+  Books are now links (<a> tags) — clickable to buy.
+  Bigger images, more padding, subtle shadow for depth.
+  They should feel like real objects, not thumbnails.
+*/
+/*
+  Sibling dimming — when you hover one card,
+  the OTHER card dims. This focuses attention
+  like a spotlight. The page becomes aware of you.
+
+  How it works:
+  1. Hover the CONTAINER (.product-images)
+  2. Dim ALL cards inside it (opacity 0.5)
+  3. UN-dim the card you're actually hovering (opacity 1)
+  Result: the hovered card glows, the other recedes.
+*/
+.products.v2 .product-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  box-shadow: 0 2px 12px rgba(149, 25, 12, 0.08);
+  transition:
+    transform 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    opacity 300ms var(--ease-out);
+  cursor: pointer;
+}
+
+.products.v2 .product-card img {
+  width: clamp(120px, 14vw, 180px);
+  height: auto;
+  display: block;
+  transition: transform 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Dim all cards when hovering the container */
+  .products.v2 .product-images:hover .product-card {
+    opacity: 0.5;
+  }
+
+  /* Un-dim + lift the one you're on */
+  .products.v2 .product-images:hover .product-card:hover {
+    opacity: 1;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(149, 25, 12, 0.1);
+    border-color: var(--color-dark-red);
+  }
+
+  .products.v2 .product-card:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/*
+  Button with clip-path fill — Emil's technique.
+  Instead of an instant background swap, the fill
+  REVEALS from left to right like ink spreading.
+
+  How: we use a ::before pseudo-element as the
+  colored overlay, clipped to 0 width. On hover,
+  the clip opens to full width. The text color
+  transitions separately.
+*/
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 230px;
+  height: 56px;
+  padding: 0 32px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  line-height: 24px;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--color-dark-red);
+  border: 1px solid var(--color-dark-red);
+  position: relative;
+  overflow: hidden;
+  transition: color 200ms var(--ease-out), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-dark-red);
+  clip-path: inset(0 100% 0 0);
+  /* Exit is faster than enter (Emil's asymmetric timing) */
+  transition: clip-path 200ms var(--ease-out);
+  z-index: -1;
+}
+
+.btn-primary:hover {
+  color: var(--color-white);
+}
+
+.btn-primary:hover::before {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 300ms var(--ease-out);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-dark-red);
+  outline-offset: 3px;
+}
+
+/* ==============================================
+   FOOTER — Minimal, secondary info
+   ============================================== */
+
+.site-footer.v2 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: var(--color-bg-pink);
+  border-top: 1px solid rgba(149, 25, 12, 0.15);
+  border-bottom: 1px solid rgba(149, 25, 12, 0.15);
+}
+
+.footer-left,
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.footer-right {
+  text-align: right;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-footer.v2 p {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  line-height: 20px;
+  margin: 0;
+  text-align: inherit;
+}
+
+.footer-left p {
+  text-align: left !important;
+}
+
+.footer-right p {
+  text-align: right !important;
+}
+
+.footer-heading {
+  color: var(--color-black);
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/*
+  Social links — underline grows from center on hover.
+  We use a pseudo-element instead of text-decoration
+  so we can animate the width.
+*/
+.footer-social-link {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-dark-red);
+  text-decoration: none;
+  position: relative;
+}
+
+/* Default: underline visible (accessibility — links must look like links) */
+.footer-social-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  background: rgba(149, 25, 12, 0.4);
+  transform: translateX(-50%);
+  transition: width 200ms var(--ease-out);
+}
+
+/* On hover-capable devices: hide underline by default, grow on hover */
+@media (hover: hover) and (pointer: fine) {
+  .footer-social-link::after {
+    width: 0;
+  }
+
+  .footer-social-link:hover::after {
+    width: 100%;
+  }
+}
+
+.footer-divider {
+  font-size: 12px;
+  color: var(--color-black);
+  opacity: 0.4;
+}
+
+/* ==============================================
+   ENTRANCE ANIMATIONS — Retuned for v2
+   ============================================== */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes squiggleIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Logo and header come in first */
+.hero.v2 .logo {
+  animation: squiggleIn 400ms var(--ease-out) both;
+}
+
+.hero.v2 .headline {
+  animation: fadeSlideUp 400ms var(--ease-out) 50ms both;
+}
+
+.products.v2 .subtitle {
+  animation: fadeSlideUp 400ms var(--ease-out) 100ms both;
+}
+
+/* Books scale in — they're the star */
+.products.v2 .product-card:nth-child(1) {
+  animation: scaleIn 400ms var(--ease-out-expo) 150ms both;
+}
+
+.products.v2 .product-card:nth-child(2) {
+  animation: scaleIn 400ms var(--ease-out-expo) 200ms both;
+}
+
+/* CTA fades in last */
+.btn-primary {
+  animation: fadeSlideUp 400ms var(--ease-out) 260ms both;
+}
+
+/*
+  "doing" — the font IS the personality.
+  But a subtle hover warmth rewards the curious.
+  It's an easter egg: you discover it, you smile.
+*/
+.headline-highlight {
+  display: inline-block;
+  transition: color 300ms var(--ease-out);
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .headline-highlight:hover {
+    color: var(--color-dark-red);
+  }
+}
+
+/* Logo + SVG overflow fix */
+.logo { overflow: visible; }
+.logo-svg {
+  overflow: visible;
+  transition: transform 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .logo:hover .logo-svg {
+    transform: scale(1.03);
+  }
+}
+
+/* ==============================================
+   ACCESSIBILITY
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: opacity 200ms ease, color 200ms ease !important;
+  }
+}
+
+/* ==============================================
+   RESPONSIVE
+   ============================================== */
+
+@media (max-width: 768px) {
+  .hero.v2 {
+    padding: 20px 16px 16px;
+  }
+
+  .hero.v2 .logo {
+    width: 110px;
+  }
+
+  .hero.v2 .headline {
+    font-size: 22px;
+  }
+
+  .products.v2 .product-images {
+    gap: 20px;
+  }
+
+  .products.v2 .product-card {
+    padding: 10px;
+  }
+
+  .site-footer.v2 {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 24px 16px;
+  }
+
+  .footer-left {
+    align-items: center;
+  }
+
+  .footer-left::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--color-dark-red);
+    opacity: 0.25;
+    margin: 24px auto;
+    animation: expandDivider 500ms var(--ease-out) 400ms both;
+  }
+
+  @keyframes expandDivider {
+    from { width: 0; }
+    to { width: 64px; }
+  }
+
+  .footer-right {
+    text-align: center !important;
+  }
+
+  .footer-right p,
+  .footer-left p {
+    text-align: center !important;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+
+  .footer-left,
+  .footer-right {
+    white-space: normal;
+  }
+}
